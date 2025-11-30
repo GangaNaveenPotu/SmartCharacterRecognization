@@ -240,3 +240,6 @@ ENV/
 # Local development
 local_settings.py
 local_*.py
+
+# Dataset files
+Dataset/emnist_source_files/
