@@ -1,0 +1,61 @@
+# How to Run the Smart Character Recognition Project
+
+This file provides the essential commands to run various parts of the project.
+
+---
+
+## 1. Train the Model
+
+This command starts the training process for the hybrid model. It performs unsupervised Hebbian learning, followed by supervised training, and then saves the trained model and performance plots.
+
+**Command:**
+```bash
+python main.py --epochs 10 --hebbian_epochs 1 --save_model --save_plots --device cpu
+```
+
+**Explanation of Arguments:**
+*   `--epochs 10`: Runs the supervised training for 10 epochs. You can adjust this number.
+*   `--hebbian_epochs 1`: Runs the unsupervised Hebbian pre-training for 1 epoch.
+*   `--save_model`: Saves the final trained model weights to `trained_models/hybrid_model.pth`.
+*   `--save_plots`: Generates and saves training history and confusion matrix plots to the `plots/` directory.
+*   `--device cpu`: Specifies to use the CPU for training. You can change this to `cuda` if you have a compatible GPU.
+
+---
+
+## 2. Test the Trained Model on an EMNIST Test Image
+
+After training, you can use `predict.py` to test the model on a specific image from the EMNIST test dataset by its index.
+
+**Command:**
+```bash
+python predict.py --model_path trained_models/hybrid_model.pth --image_index 25 --device cpu
+```
+
+**Explanation of Arguments:**
+*   `--model_path trained_models/hybrid_model.pth`: Specifies the path to your saved model.
+*   `--image_index 25`: The 0-based index of the image in the EMNIST test set you want to predict. Change this number to test different images.
+*   `--device cpu`: Specifies to use the CPU for prediction. Change to `cuda` if applicable.
+
+---
+
+## 3. Test the Trained Model on a Custom Image
+
+Use `predict_custom.py` to test the model on an image file you provide (e.g., a hand-drawn character).
+
+**Steps:**
+1.  **Prepare your image**: Make sure your custom image is a common format (e.g., `.png`, `.jpg`). For best results, it should ideally be a single character, centered.
+2.  **Edit the script**: Open `predict_custom.py` and modify the `custom_image_path_placeholder` variable to point to your image file:
+    ```python
+    # In predict_custom.py, update this line:
+    custom_image_path_placeholder = "path/to/your/custom_image.png"
+    ```
+    (Replace `"path/to/your/custom_image.png"` with the actual path, e.g., `C:\Users\YourName\Documents\my_A.png`).
+3.  **Run the command:**
+    ```bash
+    python predict_custom.py --model_path trained_models/hybrid_model.pth --device cpu
+    ```
+
+**Explanation of Arguments:**
+*   `--model_path trained_models/hybrid_model.pth`: Specifies the path to your saved model.
+*   `--device cpu`: Specifies to use the CPU for prediction. Change to `cuda` if applicable.
+*   (The `--image_path` argument is set directly in the script for this example, but you can also pass it via the command line).
